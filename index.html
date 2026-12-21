@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMWON ASSET MANAGEMENT | 심원에셋매니지먼트</title>
+  <meta name="description" content="심원에셋매니지먼트 · 주식회사 심원 — 국내·해외 투자자산관리, 사내복지기금 및 법인컨설팅, 병의원 광고 마케팅" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <style>
+    :root {
+      --nav-h: 52px;
+      --bg: #060d18;
+      --bg-soft: #091323;
+      --card: #0c1729;
+      --card-2: #0e1b30;
+      --line: #1d304d;
+      --ink: #eef3fb;
+      --muted: #98abc4;
+      --gold: #e6cf99;
+      --gold-dim: #cbb279;
+      --emerald: #3bc495;
+      --blue: #6ba5e6;
+      --red: #e86472;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(900px 520px at 85% -10%, rgba(230, 207, 153, 0.08), transparent 60%),
+        radial-gradient(760px 460px at 10% 25%, rgba(59, 196, 149, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav (matching lets-navy.vercel.app) */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      height: var(--nav-h);
+      background: rgba(244, 247, 251, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #18293c;
+    }
+    .site-nav-inner {
+      max-width: 1080px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .site-brand-svg {
+      display: block;
+      height: 34px;
+      width: auto;
+    }
+    .site-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-left: auto;
+    }
+    .site-nav-links a {
+      color: #18293c;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0.85;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .site-nav-links a:hover { opacity: 1; }
+    .site-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .site-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #147a58;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .site-nav-cta:hover { background: #106347; }
+    .site-nav-burger {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #18293c;
+      font-size: 1.05rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 69;
+      background: rgba(9, 19, 35, 0.98);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px 18px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-bottom: 1px solid rgba(29, 48, 77, 0.55);
+    }
+    .mobile-drawer a:last-child { border-bottom: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 32px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--gold-dim);
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.4vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .hero h1 .gold { color: var(--gold); }
+    .hero-sub {
+      font-size: clamp(0.92rem, 1.8vw, 1.06rem);
+      color: var(--muted);
+      max-width: 660px;
+      margin-bottom: 24px;
+    }
+
+    .pillar-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .p-chip {
+      display: block;
+      text-decoration: none;
+      background: #0d1a2e;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .p-chip:hover {
+      transform: translateY(-2px);
+      border-color: rgba(230, 207, 153, 0.55);
+      background: #10213a;
+    }
+    .p-chip .num {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold-dim);
+      margin-bottom: 4px;
+    }
+    .p-chip .lbl {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .p-chip .sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 3 Business Sections */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding-bottom: 36px;
+    }
+    @media (min-width: 900px) {
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .sec-card.featured {
+        grid-column: span 2;
+      }
+    }
+
+    .sec-card {
+      background: linear-gradient(160deg, #0e1b30 0%, #091220 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      scroll-margin-top: 68px;
+    }
+    .sec-card.featured {
+      border-color: rgba(230, 207, 153, 0.45);
+    }
+    .sec-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(230, 207, 153, 0.14);
+      border: 1px solid rgba(230, 207, 153, 0.45);
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .sec-badge.teal {
+      background: rgba(59, 196, 149, 0.14);
+      border-color: rgba(59, 196, 149, 0.45);
+      color: #6ee0b7;
+    }
+    .sec-badge.blue {
+      background: rgba(107, 165, 230, 0.14);
+      border-color: rgba(107, 165, 230, 0.45);
+      color: #8cc0f7;
+    }
+    .sec-title {
+      font-size: clamp(1.16rem, 2.2vw, 1.38rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .sec-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: rgba(6, 13, 24, 0.78);
+      border: 1px solid #1d314f;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .metric-left .m-lbl {
+      font-size: 0.74rem;
+      color: var(--gold-dim);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .metric-left .m-val {
+      font-size: clamp(1.25rem, 2.8vw, 1.55rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .metric-left .m-val .red { color: var(--red); }
+    .metric-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--red);
+      background: rgba(232, 100, 114, 0.14);
+      border: 1px solid rgba(232, 100, 114, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .bullets {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .bullets li {
+      font-size: 0.86rem;
+      color: #d6e1f0;
+      padding-left: 14px;
+      position: relative;
+    }
+    .bullets li::before {
+      content: "·";
+      position: absolute;
+      left: 2px;
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .card-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 207, 153, 0.58);
+      background: rgba(230, 207, 153, 0.12);
+      color: var(--gold);
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .card-btn:hover { background: rgba(230, 207, 153, 0.2); }
+    .card-btn.green {
+      border-color: rgba(59, 196, 149, 0.58);
+      background: rgba(59, 196, 149, 0.12);
+      color: #7ee3be;
+    }
+    .card-btn.green:hover { background: rgba(59, 196, 149, 0.2); }
+    .card-btn.blue {
+      border-color: rgba(107, 165, 230, 0.58);
+      background: rgba(107, 165, 230, 0.12);
+      color: #9ac9fa;
+    }
+    .card-btn.blue:hover { background: rgba(107, 165, 230, 0.2); }
+
+    /* About & Consult */
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding-bottom: 40px;
+    }
+    @media (min-width: 820px) {
+      .split-section {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 22px;
+      scroll-margin-top: 68px;
+    }
+    .panel h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .panel p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .fact-list {
+      display: grid;
+      gap: 9px;
+      font-size: 0.84rem;
+    }
+    .fact-row {
+      display: flex;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(29, 48, 77, 0.6);
+    }
+    .fact-row span.k {
+      color: var(--gold-dim);
+      font-weight: 700;
+      min-width: 84px;
+    }
+    .fact-row span.v {
+      color: var(--ink);
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .topic-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #0a1526;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .topic-pill.is-active {
+      border-color: rgba(230, 207, 153, 0.7);
+      background: rgba(230, 207, 153, 0.16);
+      color: var(--gold);
+    }
+
+    .cta-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .cta-actions { grid-template-columns: 1.3fr 1fr; }
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: #147a58;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-primary:hover { background: #106347; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #0c192d;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+    }
+    .cta-note {
+      margin-top: 12px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 42px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .site-footer strong { color: #d6e1f0; }
+
+    @media (max-width: 768px) {
+      .site-nav-links { display: none; }
+      .site-nav-burger { display: inline-flex; }
+      .site-nav-inner { padding: 0 14px; }
+      .site-brand-svg { height: 30px; }
+      .container { padding: 0 16px; }
+      .hero { padding: 28px 0 22px; }
+      .pillar-chips { gap: 7px; }
+      .p-chip { padding: 10px 6px; }
+      .p-chip .lbl { font-size: 0.76rem; }
+      .p-chip .sub { font-size: 0.68rem; }
+      .sec-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="주요 메뉴">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="#top" aria-label="SIMWON ASSET MANAGEMENT">
+        <svg class="site-brand-svg" viewBox="106 141 1206 285" role="img" aria-label="SIMWON ASSET MANAGEMENT">
+          <path transform="matrix(1,0,0,-1,448.9963,387.35005)" d="M0 0 5.711 15.906 11.426 0ZM.84 27.946-16.856-17.697H-6.328L-3.136-8.848H14.564L17.755-17.697H29.122L11.426 27.946Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,515.1909,377.8869)" d="M0 0C-8.905 1.851-12.431 3.027-12.431 6.443-12.431 9.188-9.802 11.089-5.041 11.089-.167 11.089 2.799 8.684 3.416 4.707H13.944C13.44 13.387 5.826 19.605-4.37 19.605-14.672 19.605-22.849 14.673-22.849 6.443-22.849-2.126-17.474-6.215-7.561-8.062 .558-9.574 3.638-11.032 3.638-14.673 3.638-17.639 .558-19.712-3.583-19.712-9.409-19.712-13.218-16.8-13.779-12.433H-24.25C-23.804-22.178-15.571-28.281-4.313-28.281 5.879-28.281 14.113-22.961 14.113-14.223 14.113-7.39 10.528-2.183 0 0" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,568.6135,377.8869)" d="M0 0C-8.905 1.851-12.433 3.027-12.433 6.443-12.433 9.188-9.802 11.089-5.043 11.089-.167 11.089 2.799 8.684 3.416 4.707H13.944C13.44 13.387 5.826 19.605-4.37 19.605-14.672 19.605-22.849 14.673-22.849 6.443-22.849-2.126-17.474-6.215-7.561-8.062 .558-9.574 3.638-11.032 3.638-14.673 3.638-17.639 .558-19.712-3.585-19.712-9.409-19.712-13.219-16.8-13.78-12.433H-24.25C-23.804-22.178-15.571-28.281-4.313-28.281 5.879-28.281 14.111-22.961 14.111-14.223 14.111-7.39 10.528-2.183 0 0" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,610.1106,386.39903)" d="M0 0H21.785V8.848H0V18.147H23.747V26.995H-10.196V-18.648H24.25V-9.799H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,649.8094,368.42033)" d="M0 0H14.846V-36.626H25.038V0H39.879V9.016H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,757.1119,384.9413)" d="M0 0-15.739 25.537H-23.861V-20.105H-13.665V4.928L-3.081-12.6H3.081L13.665 4.928V-20.105H23.858V25.537H15.734Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,813.6136,387.35005)" d="M0 0 5.711 15.906 11.426 0ZM.84 27.946-16.856-17.697H-6.328L-3.137-8.848H14.562L17.755-17.697H29.122L11.426 27.946Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,889.8318,386.84614)" d="M0 0-22.796 27.442H-31.308V-18.2H-21.113V9.799L1.68-17.643H10.192V28.003H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,932.6698,387.35005)" d="M0 0 5.711 15.906 11.425 0ZM.84 27.946-16.856-17.697H-6.33L-3.139-8.848H14.564L17.755-17.697H29.121L11.425 27.946Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,997.131,388.13603)" d="M0 0H13.944C12.877-4.478 7.951-8.848 .84-8.848-7.452-8.848-13.613-2.63-13.613 5.939-13.613 14.452-7.452 20.555 .84 20.555 6.382 20.555 10.695 17.979 12.599 14.62H23.799C21.169 23.189 12.543 29.908 .613 29.908-13.445 29.908-23.806 19.773-23.806 5.939-23.806-7.894-13.445-18.032 .613-18.032 14.447-18.032 24.808-7.894 24.808 5.939V8.627H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1049.3766,386.39903)" d="M0 0H21.785V8.848H0V18.147H23.747V26.995H-10.196V-18.648H24.25V-9.799H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1115.5144,384.9413)" d="M0 0-15.738 25.537H-23.861V-20.105H-13.665V4.928L-3.081-12.6H3.081L13.665 4.928V-20.105H23.858V25.537H15.734Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1168.8235,386.39903)" d="M0 0H21.785V8.848H0V18.147H23.747V26.995H-10.196V-18.648H24.253V-9.799H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1242.41,386.84614)" d="M0 0-22.794 27.442H-31.31V-18.2H-21.114V9.799L1.68-17.643H10.192V28.003H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1269.2836,368.42033)" d="M0 0H14.846V-36.626H25.038V0H39.877V9.016H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,508.989,239.50223)" d="M0 0C-28.221 5.855-39.402 9.582-39.402 20.408-39.402 29.105-31.06 35.138-15.974 35.138-.533 35.138 8.874 27.506 10.825 14.908H44.19C42.595 42.417 18.457 62.115-13.844 62.115-46.501 62.115-72.411 46.496-72.411 20.408-72.411-6.743-55.375-19.7-23.961-25.559 1.772-30.348 11.535-34.963 11.535-46.499 11.535-55.907 1.772-62.473-11.36-62.473-29.816-62.473-41.885-53.243-43.662-39.401H-76.849C-75.427-70.282-49.34-89.627-13.669-89.627 18.633-89.627 44.722-72.765 44.722-45.078 44.722-23.427 33.364-6.921 0 0" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,0,566.929)" d="M572.691 241.349H604.99V385.992H572.691Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,706.1442,261.86363)" d="M0 0-49.868 80.927H-75.605V-63.716H-43.303V15.618L-9.761-39.934H9.763L43.305 15.618V-63.716H75.604V80.927H49.87Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,796.9973,180.93683)" d="M0 0 41.706-144.643H74.363L100.275-53.95 126.186-144.643H158.839L200.546 0H167.537L142.515-94.239 117.843 0H84.301L59.453-94.595 34.608 0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1080.4105,283.46464)" d="M0 0C-16.733 0-30.295 13.564-30.295 30.295-30.295 47.027-16.733 60.59 0 60.59 16.73 60.59 30.295 47.027 30.295 30.295 30.295 13.564 16.73 0 0 0M0 106.255C-44.9 106.255-78.091 74.133-78.091 30.295-78.091-13.54-44.9-45.665 0-45.665 44.901-45.665 78.088-13.54 78.088 30.295 78.088 74.133 44.901 106.255 0 106.255" fill="#158089"/>
+          <path transform="matrix(1,0,0,-1,1276.8589,179.16062)" d="M0 0V-88.739L-72.234-1.776H-99.205V-146.419H-66.906V-57.68L5.325-144.643H32.302V0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,254.6705,296.027)" d="M0 0C9.56 9.845 19.006 19.801 28.694 29.518 37.679 38.529 47.804 45.604 60.824 47.686 70.971 49.308 79.983 47.666 87.134 43.334 74.175 82.682 37.095 111.175-6.536 111.175-60.91 111.175-105.148 66.938-105.148 12.563-105.148 11.84-105.109 11.127-105.092 10.408-102.257-4.057-89.631-10.473-74.783-3.365-68.265-.245-62.374 4.662-57.021 9.634-49.714 16.418-43.407 24.263-36.32 31.3-20.107 47.402-3.818 50.878 18.859 43.042 17.171 42.711 15.749 42.204 14.744 41.977 3.47 39.426-5.271 33.335-13.242 25.125-22.802 15.281-32.248 5.324-41.938-4.393-50.922-13.403-61.047-20.478-74.068-22.56-84.113-24.166-93.045-22.572-100.16-18.338-87.163-57.618-50.118-86.049-6.536-86.049 47.84-86.049 92.076-41.812 92.076 12.563 92.076 12.855 92.056 13.143 92.055 13.435 89.725 28.789 76.816 35.803 61.541 28.49 55.023 25.37 49.132 20.464 43.777 15.492 36.471 8.707 30.163 .862 23.078-6.175 6.863-22.276-9.424-25.753-32.103-17.917-30.413-17.586-28.993-17.079-27.986-16.851-16.714-14.301-7.973-8.21 0 0" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,248.1346,394.20375)" d="M0 0C-61.063 0-110.74 49.677-110.74 110.74-110.74 171.802-61.063 221.479 0 221.479 61.063 221.479 110.74 171.802 110.74 110.74 110.74 49.677 61.063 0 0 0M0 250.712C-77.305 250.712-139.973 188.044-139.973 110.74-139.973 33.435-77.305-29.233 0-29.233 77.305-29.233 139.973 33.435 139.973 110.74 139.973 188.044 77.305 250.712 0 250.712" fill="#18293c"/>
+        </svg>
+      </a>
+      <div class="site-nav-links">
+        <a href="#invest">투자자산관리</a>
+        <a href="#welfare">사내복지기금·법인</a>
+        <a href="#medical">병의원 마케팅</a>
+        <a href="#about">회사·대표</a>
+      </div>
+      <div class="site-nav-actions">
+        <a class="site-nav-cta" href="#consult">상담 문의</a>
+        <button type="button" class="site-nav-burger" id="navBurger" aria-label="메뉴 열기">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#invest">01 · 투자자산관리 (국내·해외)</a>
+    <a href="#welfare">02 · 사내복지기금 및 법인컨설팅</a>
+    <a href="#medical">03 · 병의원 광고 마케팅</a>
+    <a href="#about">회사 · 대표 소개</a>
+    <a href="#consult">상담 문의</a>
+  </div>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div class="eyebrow">SIMWON ASSET MANAGEMENT</div>
+      <h1>상품이 아닌,<br><span class="gold">자산과 사업의 구조</span>를 설계합니다</h1>
+      <p class="hero-sub">국내·해외 투자자산관리부터 사내복지기금·법인컨설팅, 병의원 광고 마케팅까지 한 곳에서 연결합니다.</p>
+
+      <div class="pillar-chips">
+        <a class="p-chip" href="#invest">
+          <span class="num">01</span>
+          <span class="lbl">투자자산관리</span>
+          <span class="sub">국내 · 해외</span>
+        </a>
+        <a class="p-chip" href="#welfare">
+          <span class="num">02</span>
+          <span class="lbl">사내복지기금</span>
+          <span class="sub">법인컨설팅</span>
+        </a>
+        <a class="p-chip" href="#medical">
+          <span class="num">03</span>
+          <span class="lbl">병의원</span>
+          <span class="sub">광고 마케팅</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="pillars-grid" aria-label="핵심 사업 영역">
+      <article class="sec-card featured" id="invest">
+        <div>
+          <span class="sec-badge">01 · 투자자산관리 (국내 · 해외)</span>
+          <h2 class="sec-title">미국 S&amp;P 500 비과세 연금 · 국내외 자산 배분</h2>
+          <p class="sec-desc">대표가 직접 운용하는 실제 계좌 트랙 레코드 기반으로, 연금·국내외 포트폴리오·비상장 벤처까지 관리합니다.</p>
+          <div class="metric-box">
+            <div class="metric-left">
+              <div class="m-lbl">대표 실제 연금 계좌 (5년 차)</div>
+              <div class="m-val">3억 → <span class="red">17.31억</span></div>
+            </div>
+            <div class="metric-pill">+477.2% · 5.77배</div>
+          </div>
+          <ul class="bullets">
+            <li>미국 S&amp;P 500 비과세 연금 계좌 점검 및 펀드 구성 관리</li>
+            <li>국내·해외 주식 및 채권·대체자산 포트폴리오 배분</li>
+            <li>비상장 벤처 조합 투자 구조 설계 (더함 제53호 등)</li>
+          </ul>
+        </div>
+        <a class="card-btn" href="https://lets-navy.vercel.app" target="_blank" rel="noopener">미국 S&amp;P 500 연금 페이지 보기 →</a>
+      </article>
+
+      <article class="sec-card" id="welfare">
+        <div>
+          <span class="sec-badge teal">02 · 사내복지기금 및 법인컨설팅</span>
+          <h2 class="sec-title">법인 절세와 임직원 복지를 동시에 설계</h2>
+          <p class="sec-desc">사내근로복지기금 설립·운용부터 법인 잉여금·임원 퇴직플랜·승계까지 대표의 실익 중심으로 자문합니다.</p>
+          <ul class="bullets">
+            <li>사내근로복지기금 인가 설립 및 출연·세무 구조 설계</li>
+            <li>법인세·소득세·4대보험 부담을 낮추는 복지·보상 플랜</li>
+            <li>법인 자금 운용, 임원 퇴직금 및 부동산 임대 구조 자문</li>
+          </ul>
+        </div>
+        <a class="card-btn green" href="#consult" data-topic="사내복지기금 · 법인컨설팅">법인·복지기금 컨설팅 문의 →</a>
+      </article>
+
+      <article class="sec-card" id="medical">
+        <div>
+          <span class="sec-badge blue">03 · 병의원 광고 마케팅</span>
+          <h2 class="sec-title">신규 환자 유입부터 원내 브랜딩까지</h2>
+          <p class="sec-desc">진료과 특성과 상권 데이터에 맞춘 검색·콘텐츠·SNS 유입 전략으로 지속 가능한 병원 성장을 만듭니다.</p>
+          <ul class="bullets">
+            <li>네이버 플레이스·블로그·검색광고 환자 유입 설계</li>
+            <li>숏폼(릴스·쇼츠·쓰레드) 기반 원장·클리닉 브랜딩</li>
+            <li>광고비 대비 신환 전환율 분석 및 월간 리포트</li>
+          </ul>
+        </div>
+        <a class="card-btn blue" href="#consult" data-topic="병의원 광고 마케팅">병의원 마케팅 제안서 문의 →</a>
+      </article>
+    </section>
+
+    <section class="split-section">
+      <div class="panel" id="about">
+        <h2>심원에셋매니지먼트 · 주식회사 심원</h2>
+        <p>개인의 연금·투자자산부터 법인의 사내복지기금, 병의원의 매출 성장까지 실전 트랙 레코드로 증명하고 직접 설계합니다.</p>
+        <div class="fact-list">
+          <div class="fact-row"><span class="k">대표이사</span><span class="v">심재환</span></div>
+          <div class="fact-row"><span class="k">사업자</span><span class="v">심원에셋매니지먼트 · 주식회사 심원</span></div>
+          <div class="fact-row"><span class="k">대표번호</span><span class="v">02-2135-1745</span></div>
+          <div class="fact-row"><span class="k">사업장주소</span><span class="v">서울 강남구 테헤란로52길 6, 511·512호</span></div>
+        </div>
+      </div>
+
+      <div class="panel" id="consult">
+        <h2>1:1 상담 및 제안서 문의</h2>
+        <p>관심 있는 분야를 선택해 바로 상담을 신청하실 수 있습니다. 남기신 연락처로 카톡/문자 또는 유선으로 먼저 안내해 드립니다.</p>
+        <div class="topic-pills" id="topicPills">
+          <button type="button" class="topic-pill is-active" data-topic="투자자산관리 (국내·해외)">투자자산관리 (국내·해외)</button>
+          <button type="button" class="topic-pill" data-topic="사내복지기금 · 법인컨설팅">사내복지기금 · 법인컨설팅</button>
+          <button type="button" class="topic-pill" data-topic="병의원 광고 마케팅">병의원 광고 마케팅</button>
+        </div>
+        <div class="cta-actions">
+          <a class="btn-primary" id="consultFormBtn" href="https://naver.me/GO6vH2er" target="_blank" rel="noopener">상담 신청서 작성하기 →</a>
+          <a class="btn-outline" href="tel:02-2135-1745">대표번호 전화 02-2135-1745</a>
+        </div>
+        <div class="cta-note" id="selectedTopicNote">선택 분야: 투자자산관리 (국내·해외) · 투자자산관리 상담 시 실제 계좌 실시간 확인 가능</div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div><strong>심원에셋매니지먼트 · 주식회사 심원</strong> | 대표이사 심재환</div>
+      <div>사업자등록번호 527-15-01906 | 대표번호 02-2135-1745</div>
+      <div>사업장주소 서울 강남구 테헤란로52길 6, 511·512호</div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const burger = document.getElementById("navBurger");
+      const drawer = document.getElementById("mobileDrawer");
+      if (burger && drawer) {
+        burger.addEventListener("click", () => drawer.classList.toggle("open"));
+        drawer.querySelectorAll("a").forEach((a) => {
+          a.addEventListener("click", () => drawer.classList.remove("open"));
+        });
+      }
+
+      const pills = Array.from(document.querySelectorAll(".topic-pill"));
+      const note = document.getElementById("selectedTopicNote");
+      const setTopic = (topic) => {
+        pills.forEach((p) => p.classList.toggle("is-active", p.dataset.topic === topic));
+        if (note) {
+          const extra = topic.includes("투자자산") ? " · 상담 시 실제 계좌 실시간 확인 가능" : " · 담당자 확인 후 연락드립니다";
+          note.textContent = "선택 분야: " + topic + extra;
+        }
+      };
+      pills.forEach((p) => p.addEventListener("click", () => setTopic(p.dataset.topic)));
+      document.querySelectorAll("[data-topic]").forEach((el) => {
+        if (!el.classList.contains("topic-pill")) {
+          el.addEventListener("click", () => setTopic(el.dataset.topic));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
