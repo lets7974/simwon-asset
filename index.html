@@ -151,12 +151,16 @@
     .hero-band {
       position: relative;
       background:
-        linear-gradient(180deg, rgba(6, 13, 24, 0.46) 0%, rgba(6, 13, 24, 0.70) 60%, rgba(6, 13, 24, 0.98) 100%),
-        url('hero-city.jpg') center 38% / cover no-repeat;
+        linear-gradient(180deg, rgba(6, 13, 24, 0.22) 0%, rgba(6, 13, 24, 0.56) 58%, rgba(6, 13, 24, 0.98) 100%),
+        url('hero-city.jpg') center 30% / cover no-repeat;
       border-bottom: 1px solid rgba(29, 48, 77, 0.45);
     }
     .hero {
-      padding: 52px 0 34px;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 130px 0 38px;
     }
     .eyebrow {
       display: inline-flex;
@@ -522,7 +526,7 @@
       .site-nav-inner { padding: 0 14px; }
       .site-brand-svg { height: 30px; }
       .container { padding: 0 16px; }
-      .hero { padding: 36px 0 26px; }
+      .hero { min-height: 430px; padding: 112px 0 28px; }
       .pillar-chips {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
