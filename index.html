@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SIMWON ASSET MANAGEMENT | 심원에셋매니지먼트</title>
-  <meta name="description" content="심원에셋매니지먼트 · 주식회사 심원 — 국내·해외 투자자산관리, 사내복지기금 및 법인컨설팅, 병의원 광고 마케팅" />
+  <meta name="description" content="심원에셋매니지먼트 · 주식회사 심원 — 국내·해외 투자자산관리, 소득공제 벤처투자, 사내복지기금 및 법인컨설팅, 병의원 광고 마케팅" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <style>
@@ -22,6 +22,7 @@
       --emerald: #3bc495;
       --blue: #6ba5e6;
       --red: #e86472;
+      --amber: #f0b65a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,7 +38,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Nav (matching lets-navy.vercel.app) */
     .site-nav {
       position: sticky;
       top: 0;
@@ -71,13 +71,13 @@
     .site-nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       margin-left: auto;
     }
     .site-nav-links a {
       color: #18293c;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       opacity: 0.85;
       transition: opacity 0.15s ease;
@@ -118,7 +118,6 @@
       justify-content: center;
     }
 
-    /* Mobile Drawer */
     .mobile-drawer {
       display: none;
       position: fixed;
@@ -149,9 +148,8 @@
       padding: 0 20px;
     }
 
-    /* Hero */
     .hero {
-      padding: 44px 0 32px;
+      padding: 44px 0 30px;
     }
     .eyebrow {
       display: inline-flex;
@@ -180,13 +178,13 @@
     .hero-sub {
       font-size: clamp(0.92rem, 1.8vw, 1.06rem);
       color: var(--muted);
-      max-width: 660px;
+      max-width: 680px;
       margin-bottom: 24px;
     }
 
     .pillar-chips {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       margin-bottom: 10px;
     }
@@ -214,19 +212,18 @@
     }
     .p-chip .lbl {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.3;
     }
     .p-chip .sub {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-top: 2px;
     }
 
-    /* 3 Business Sections */
     .pillars-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -236,9 +233,6 @@
     @media (min-width: 900px) {
       .pillars-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-      .sec-card.featured {
-        grid-column: span 2;
       }
     }
 
@@ -266,6 +260,11 @@
       color: var(--gold);
       margin-bottom: 12px;
     }
+    .sec-badge.amber {
+      background: rgba(240, 182, 90, 0.14);
+      border-color: rgba(240, 182, 90, 0.45);
+      color: #f6ca7f;
+    }
     .sec-badge.teal {
       background: rgba(59, 196, 149, 0.14);
       border-color: rgba(59, 196, 149, 0.45);
@@ -277,13 +276,13 @@
       color: #8cc0f7;
     }
     .sec-title {
-      font-size: clamp(1.16rem, 2.2vw, 1.38rem);
+      font-size: clamp(1.12rem, 2vw, 1.32rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
     .sec-desc {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       margin-bottom: 16px;
     }
@@ -292,35 +291,41 @@
       background: rgba(6, 13, 24, 0.78);
       border: 1px solid #1d314f;
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
     .metric-left .m-lbl {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--gold-dim);
       font-weight: 700;
       margin-bottom: 2px;
     }
     .metric-left .m-val {
-      font-size: clamp(1.25rem, 2.8vw, 1.55rem);
+      font-size: clamp(1.18rem, 2.4vw, 1.42rem);
       font-weight: 900;
       letter-spacing: -0.02em;
     }
     .metric-left .m-val .red { color: var(--red); }
+    .metric-left .m-val .amber { color: var(--amber); }
     .metric-pill {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 800;
       color: var(--red);
       background: rgba(232, 100, 114, 0.14);
       border: 1px solid rgba(232, 100, 114, 0.45);
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
+    }
+    .metric-pill.amber {
+      color: #f6ca7f;
+      background: rgba(240, 182, 90, 0.14);
+      border-color: rgba(240, 182, 90, 0.45);
     }
 
     .bullets {
@@ -330,7 +335,7 @@
       margin-bottom: 18px;
     }
     .bullets li {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: #d6e1f0;
       padding-left: 14px;
       position: relative;
@@ -352,13 +357,19 @@
       border: 1px solid rgba(230, 207, 153, 0.58);
       background: rgba(230, 207, 153, 0.12);
       color: var(--gold);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 800;
       text-decoration: none;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .card-btn:hover { background: rgba(230, 207, 153, 0.2); }
+    .card-btn.amber {
+      border-color: rgba(240, 182, 90, 0.58);
+      background: rgba(240, 182, 90, 0.12);
+      color: #f6ca7f;
+    }
+    .card-btn.amber:hover { background: rgba(240, 182, 90, 0.2); }
     .card-btn.green {
       border-color: rgba(59, 196, 149, 0.58);
       background: rgba(59, 196, 149, 0.12);
@@ -372,7 +383,6 @@
     }
     .card-btn.blue:hover { background: rgba(107, 165, 230, 0.2); }
 
-    /* About & Consult */
     .split-section {
       display: grid;
       grid-template-columns: 1fr;
@@ -488,7 +498,6 @@
       color: var(--muted);
     }
 
-    /* Footer */
     .site-footer {
       border-top: 1px solid var(--line);
       padding: 24px 0 42px;
@@ -505,10 +514,13 @@
       .site-brand-svg { height: 30px; }
       .container { padding: 0 16px; }
       .hero { padding: 28px 0 22px; }
-      .pillar-chips { gap: 7px; }
-      .p-chip { padding: 10px 6px; }
-      .p-chip .lbl { font-size: 0.76rem; }
-      .p-chip .sub { font-size: 0.68rem; }
+      .pillar-chips {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .p-chip { padding: 11px 8px; }
+      .p-chip .lbl { font-size: 0.82rem; }
+      .p-chip .sub { font-size: 0.72rem; }
       .sec-card { padding: 18px 16px; }
     }
   </style>
@@ -545,6 +557,7 @@
       </a>
       <div class="site-nav-links">
         <a href="#invest">투자자산관리</a>
+        <a href="#venture">소득공제 벤처</a>
         <a href="#welfare">사내복지기금·법인</a>
         <a href="#medical">병의원 마케팅</a>
         <a href="#about">회사·대표</a>
@@ -558,8 +571,9 @@
 
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="#invest">01 · 투자자산관리 (국내·해외)</a>
-    <a href="#welfare">02 · 사내복지기금 및 법인컨설팅</a>
-    <a href="#medical">03 · 병의원 광고 마케팅</a>
+    <a href="#venture">02 · 소득공제 벤처투자</a>
+    <a href="#welfare">03 · 사내복지기금 및 법인컨설팅</a>
+    <a href="#medical">04 · 병의원 광고 마케팅</a>
     <a href="#about">회사 · 대표 소개</a>
     <a href="#consult">상담 문의</a>
   </div>
@@ -568,7 +582,7 @@
     <section class="hero">
       <div class="eyebrow">SIMWON ASSET MANAGEMENT</div>
       <h1>상품이 아닌,<br><span class="gold">자산과 사업의 구조</span>를 설계합니다</h1>
-      <p class="hero-sub">국내·해외 투자자산관리부터 사내복지기금·법인컨설팅, 병의원 광고 마케팅까지 한 곳에서 연결합니다.</p>
+      <p class="hero-sub">국내·해외 투자자산관리, 소득공제 벤처투자, 사내복지기금·법인컨설팅, 병의원 광고 마케팅까지 한 곳에서 연결합니다.</p>
 
       <div class="pillar-chips">
         <a class="p-chip" href="#invest">
@@ -576,13 +590,18 @@
           <span class="lbl">투자자산관리</span>
           <span class="sub">국내 · 해외</span>
         </a>
-        <a class="p-chip" href="#welfare">
+        <a class="p-chip" href="#venture">
           <span class="num">02</span>
+          <span class="lbl">소득공제 벤처투자</span>
+          <span class="sub">업력 12년 · 누적 431억</span>
+        </a>
+        <a class="p-chip" href="#welfare">
+          <span class="num">03</span>
           <span class="lbl">사내복지기금</span>
           <span class="sub">법인컨설팅</span>
         </a>
         <a class="p-chip" href="#medical">
-          <span class="num">03</span>
+          <span class="num">04</span>
           <span class="lbl">병의원</span>
           <span class="sub">광고 마케팅</span>
         </a>
@@ -594,7 +613,7 @@
         <div>
           <span class="sec-badge">01 · 투자자산관리 (국내 · 해외)</span>
           <h2 class="sec-title">미국 S&amp;P 500 비과세 연금 · 국내외 자산 배분</h2>
-          <p class="sec-desc">대표가 직접 운용하는 실제 계좌 트랙 레코드 기반으로, 연금·국내외 포트폴리오·비상장 벤처까지 관리합니다.</p>
+          <p class="sec-desc">대표가 직접 운용하는 실제 계좌 트랙 레코드 기반으로, 연금과 국내외 투자 포트폴리오를 설계·관리합니다.</p>
           <div class="metric-box">
             <div class="metric-left">
               <div class="m-lbl">대표 실제 연금 계좌 (5년 차)</div>
@@ -605,15 +624,36 @@
           <ul class="bullets">
             <li>미국 S&amp;P 500 비과세 연금 계좌 점검 및 펀드 구성 관리</li>
             <li>국내·해외 주식 및 채권·대체자산 포트폴리오 배분</li>
-            <li>비상장 벤처 조합 투자 구조 설계 (더함 제53호 등)</li>
+            <li>시장 국면에 따른 리밸런싱 및 1:1 계좌 점검</li>
           </ul>
         </div>
         <a class="card-btn" href="https://lets-navy.vercel.app" target="_blank" rel="noopener">미국 S&amp;P 500 연금 페이지 보기 →</a>
       </article>
 
+      <article class="sec-card" id="venture">
+        <div>
+          <span class="sec-badge amber">02 · 소득공제 벤처투자</span>
+          <h2 class="sec-title">개인투자조합 기반 비상장 벤처 · 절세 투자</h2>
+          <p class="sec-desc">12년 업력의 개인투자조합 운용 트랙과 결합해, 성장성 있는 비상장 벤처 투자와 세제 혜택을 함께 설계합니다.</p>
+          <div class="metric-box">
+            <div class="metric-left">
+              <div class="m-lbl">업무대행사 누적 트랙 (2015.09 설립)</div>
+              <div class="m-val">업력 <span class="amber">12년</span> · <span class="amber">431억</span></div>
+            </div>
+            <div class="metric-pill amber">93개 조합 · 25개 EXIT</div>
+          </div>
+          <ul class="bullets">
+            <li>1좌 100만 원 단위 개인투자조합 출자 및 3년 보유 소득공제</li>
+            <li>전환사채(CB) 상환·전환 조건 등 하방 보호 구조 검토</li>
+            <li>조합 결성부터 세무 증빙·사후 관리까지 원스톱 지원</li>
+          </ul>
+        </div>
+        <a class="card-btn amber" href="#consult" data-topic="소득공제 벤처투자">소득공제 벤처투자 문의 →</a>
+      </article>
+
       <article class="sec-card" id="welfare">
         <div>
-          <span class="sec-badge teal">02 · 사내복지기금 및 법인컨설팅</span>
+          <span class="sec-badge teal">03 · 사내복지기금 및 법인컨설팅</span>
           <h2 class="sec-title">법인 절세와 임직원 복지를 동시에 설계</h2>
           <p class="sec-desc">사내근로복지기금 설립·운용부터 법인 잉여금·임원 퇴직플랜·승계까지 대표의 실익 중심으로 자문합니다.</p>
           <ul class="bullets">
@@ -627,7 +667,7 @@
 
       <article class="sec-card" id="medical">
         <div>
-          <span class="sec-badge blue">03 · 병의원 광고 마케팅</span>
+          <span class="sec-badge blue">04 · 병의원 광고 마케팅</span>
           <h2 class="sec-title">신규 환자 유입부터 원내 브랜딩까지</h2>
           <p class="sec-desc">진료과 특성과 상권 데이터에 맞춘 검색·콘텐츠·SNS 유입 전략으로 지속 가능한 병원 성장을 만듭니다.</p>
           <ul class="bullets">
@@ -643,7 +683,7 @@
     <section class="split-section">
       <div class="panel" id="about">
         <h2>심원에셋매니지먼트 · 주식회사 심원</h2>
-        <p>개인의 연금·투자자산부터 법인의 사내복지기금, 병의원의 매출 성장까지 실전 트랙 레코드로 증명하고 직접 설계합니다.</p>
+        <p>개인의 연금·투자자산과 소득공제 벤처투자부터 법인의 사내복지기금, 병의원의 매출 성장까지 실전 트랙 레코드로 증명하고 직접 설계합니다.</p>
         <div class="fact-list">
           <div class="fact-row"><span class="k">대표이사</span><span class="v">심재환</span></div>
           <div class="fact-row"><span class="k">사업자</span><span class="v">심원에셋매니지먼트 · 주식회사 심원</span></div>
@@ -657,6 +697,7 @@
         <p>관심 있는 분야를 선택해 바로 상담을 신청하실 수 있습니다. 남기신 연락처로 카톡/문자 또는 유선으로 먼저 안내해 드립니다.</p>
         <div class="topic-pills" id="topicPills">
           <button type="button" class="topic-pill is-active" data-topic="투자자산관리 (국내·해외)">투자자산관리 (국내·해외)</button>
+          <button type="button" class="topic-pill" data-topic="소득공제 벤처투자">소득공제 벤처투자</button>
           <button type="button" class="topic-pill" data-topic="사내복지기금 · 법인컨설팅">사내복지기금 · 법인컨설팅</button>
           <button type="button" class="topic-pill" data-topic="병의원 광고 마케팅">병의원 광고 마케팅</button>
         </div>
@@ -664,7 +705,7 @@
           <a class="btn-primary" id="consultFormBtn" href="https://naver.me/GO6vH2er" target="_blank" rel="noopener">상담 신청서 작성하기 →</a>
           <a class="btn-outline" href="tel:02-2135-1745">대표번호 전화 02-2135-1745</a>
         </div>
-        <div class="cta-note" id="selectedTopicNote">선택 분야: 투자자산관리 (국내·해외) · 투자자산관리 상담 시 실제 계좌 실시간 확인 가능</div>
+        <div class="cta-note" id="selectedTopicNote">선택 분야: 투자자산관리 (국내·해외) · 상담 시 실제 계좌 실시간 확인 가능</div>
       </div>
     </section>
 
