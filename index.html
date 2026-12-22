@@ -734,7 +734,6 @@
             <a class="btn-primary" id="consultFormBtn" href="https://naver.me/GO6vH2er" target="_blank" rel="noopener">상담 신청서 작성하기 →</a>
             <a class="btn-outline" href="tel:02-2135-1745">대표번호 전화 02-2135-1745</a>
           </div>
-          <div class="cta-note" id="selectedTopicNote">선택 분야: 투자자산관리 (국내·해외) · 상담 시 실제 계좌 실시간 확인 가능</div>
         </div>
       </section>
     </div>
@@ -760,13 +759,8 @@
       }
 
       const pills = Array.from(document.querySelectorAll(".topic-pill"));
-      const note = document.getElementById("selectedTopicNote");
       const setTopic = (topic) => {
         pills.forEach((p) => p.classList.toggle("is-active", p.dataset.topic === topic));
-        if (note) {
-          const extra = topic.includes("투자자산") ? " · 상담 시 실제 계좌 실시간 확인 가능" : " · 담당자 확인 후 연락드립니다";
-          note.textContent = "선택 분야: " + topic + extra;
-        }
       };
       pills.forEach((p) => p.addEventListener("click", () => setTopic(p.dataset.topic)));
       document.querySelectorAll("[data-topic]").forEach((el) => {
